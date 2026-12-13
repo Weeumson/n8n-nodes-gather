@@ -1,0 +1,138 @@
+{
+  "name": "Gather Ops Bot",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d4000004-0004-4004-8004-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 200]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "d4000004-0004-4004-8004-000000000002",
+      "name": "Schedule Hourly (optional)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 420],
+      "disabled": true,
+      "notes": "Enable instead of (or in addition to) Manual when you want periodic bot status updates. Keep workflow inactive until ready."
+    },
+    {
+      "parameters": {
+        "content": "## Gather Ops Bot\n\nStub for the **Gather Bot** credential:\n\n1. **Status Set**  -  overall bot / ops status string\n2. **Activity Add**  -  append a short ops event line\n\nManual trigger is enabled for smoke tests. Optional hourly schedule is present but **disabled**.\n\nIf Gather nodes are unknown after import, re-select Gather Smart Object once.\nNo secrets or real webhook URLs in this file.",
+        "height": 360,
+        "width": 440,
+        "color": 2
+      },
+      "id": "d4000004-0004-4004-8004-000000000010",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-480, 80]
+    },
+    {
+      "parameters": {
+        "operation": "statusSet",
+        "status": "ok",
+        "message": "Ops bot heartbeat"
+      },
+      "id": "d4000004-0004-4004-8004-000000000003",
+      "name": "Status Set",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [320, 300],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_BOT",
+          "name": "Gather Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "activityAdd",
+        "text": "Ops check completed",
+        "link": ""
+      },
+      "id": "d4000004-0004-4004-8004-000000000004",
+      "name": "Activity Add",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [560, 300],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_BOT",
+          "name": "Gather Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Both Manual and Schedule feed Status Set → Activity Add.\nEnable only one trigger path unless you intentionally want both.",
+        "height": 140,
+        "width": 320,
+        "color": 7
+      },
+      "id": "d4000004-0004-4004-8004-000000000011",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [320, 480]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Status Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Hourly (optional)": {
+      "main": [
+        [
+          {
+            "node": "Status Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status Set": {
+      "main": [
+        [
+          {
+            "node": "Activity Add",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

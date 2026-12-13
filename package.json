@@ -1,0 +1,63 @@
+{
+  "name": "@weeumson/n8n-nodes-gather",
+  "version": "0.1.0",
+  "description": "Unofficial n8n community node for Gather 2.0 Smart Objects (webhook objects). Not affiliated with Gather Presence, Inc.",
+  "license": "MIT",
+  "homepage": "https://github.com/weeumson/n8n-nodes-gather#readme",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "gather",
+    "smart-objects",
+    "webhook-objects",
+    "weeumson"
+  ],
+  "author": {
+    "name": "Weeumson Software",
+    "email": "hello@weeumson.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weeumson/n8n-nodes-gather.git"
+  },
+  "bugs": {
+    "url": "https://github.com/weeumson/n8n-nodes-gather/issues"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "build:watch": "tsc --watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/GatherSmartObjectApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/GatherSmartObject/GatherSmartObject.node.js"
+    ]
+  },
+  "dependencies": {
+    "standardwebhooks": "^1.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "eslint": "^9.17.0",
+    "n8n-workflow": "1.110.0",
+    "typescript": "^5.7.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.82.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

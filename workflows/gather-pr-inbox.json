@@ -1,0 +1,205 @@
+{
+  "name": "Gather PR Inbox",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "c3000003-0003-4003-8003-000000000001",
+      "name": "Schedule Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Gather PR Inbox (stub)\n\nEvery 15 minutes:\n\n1. List open GitHub PRs (attach your GitHub credential; node is **disabled** until then).\n2. **Activity Clear** on **Gather Inbox**.\n3. **Activity Add** one row per PR (title / URL / author as text).\n4. **Counter Set** to the PR count.\n\nReplace NoOp placeholders with real Set / Code mapping once GitHub data is available.\n\nKeep `active: false` until credentials and field mapping are verified.\nNo secrets or real Gather URLs in this file.",
+        "height": 420,
+        "width": 460,
+        "color": 3
+      },
+      "id": "c3000003-0003-4003-8003-000000000010",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-500, 40]
+    },
+    {
+      "parameters": {
+        "content": "PLACEHOLDER: GitHub → List pull requests\n\nEnable after adding a GitHub credential.\nTypical next step: map items to `{ title, url, author }` for Activity Add.",
+        "height": 200,
+        "width": 320,
+        "color": 6
+      },
+      "id": "c3000003-0003-4003-8003-000000000011",
+      "name": "Sticky Note GitHub",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [200, 40]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Disabled placeholder: replace with n8n-nodes-base.github (List Pull Requests)\n// or HTTP Request to GitHub API once credentials exist.\n// Return sample shape so downstream Gather stubs can be wired:\nreturn [\n  { json: { title: 'EXAMPLE: fix docs', url: 'https://github.example/pr/1', author: 'dev' } },\n  { json: { title: 'EXAMPLE: add tests', url: 'https://github.example/pr/2', author: 'dev' } },\n];"
+      },
+      "id": "c3000003-0003-4003-8003-000000000002",
+      "name": "GitHub PR List (placeholder)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [280, 300],
+      "disabled": true,
+      "notes": "Replace with GitHub node when credentials are available. Disabled so the schedule stub does not invent live API calls."
+    },
+    {
+      "parameters": {
+        "operation": "activityClear"
+      },
+      "id": "c3000003-0003-4003-8003-000000000003",
+      "name": "Activity Clear",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [540, 200],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_INBOX",
+          "name": "Gather Inbox"
+        }
+      },
+      "notes": "Clear inbox activity before rebuilding from the current PR list."
+    },
+    {
+      "parameters": {
+        "operation": "activityAdd",
+        "text": "={{ $json.title }} ({{ $json.author }})",
+        "link": "={{ $json.url }}"
+      },
+      "id": "c3000003-0003-4003-8003-000000000004",
+      "name": "Activity Add",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [780, 300],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_INBOX",
+          "name": "Gather Inbox"
+        }
+      },
+      "notes": "Runs once per item from the PR list. Adjust expression fields to match your GitHub node output."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Aggregate item count for Counter Set.\n// Enable after GitHub PR List is producing real items.\nconst items = $input.all();\nreturn [{ json: { count: items.length } }];"
+      },
+      "id": "c3000003-0003-4003-8003-000000000005",
+      "name": "Count PRs (placeholder)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 480],
+      "disabled": true,
+      "notes": "Optional: fan-in after Activity Add, or count earlier from the GitHub list."
+    },
+    {
+      "parameters": {
+        "operation": "counterSet",
+        "value": "={{ $json.count }}"
+      },
+      "id": "c3000003-0003-4003-8003-000000000006",
+      "name": "Counter Set",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [1020, 480],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_INBOX",
+          "name": "Gather Inbox"
+        }
+      },
+      "notes": "Set inbox counter to open PR count."
+    },
+    {
+      "parameters": {
+        "content": "Suggested order after enabling placeholders:\nSchedule → GitHub list → Activity Clear → Activity Add (per item) → Count → Counter Set.\n\nWire Count from the GitHub list (not after Activity Add) if you prefer a single fan-out.",
+        "height": 220,
+        "width": 360,
+        "color": 7
+      },
+      "id": "c3000003-0003-4003-8003-000000000012",
+      "name": "Sticky Note Flow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [540, 560]
+    }
+  ],
+  "connections": {
+    "Schedule Every 15 Minutes": {
+      "main": [
+        [
+          {
+            "node": "GitHub PR List (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub PR List (placeholder)": {
+      "main": [
+        [
+          {
+            "node": "Activity Clear",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Activity Clear": {
+      "main": [
+        [
+          {
+            "node": "Activity Add",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Activity Add": {
+      "main": [
+        [
+          {
+            "node": "Count PRs (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count PRs (placeholder)": {
+      "main": [
+        [
+          {
+            "node": "Counter Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

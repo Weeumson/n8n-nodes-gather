@@ -1,0 +1,133 @@
+{
+  "name": "Gather Lamp Demo",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b2000002-0002-4002-8002-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Gather Lamp Demo\n\nExamples for the **Gather Lamp** credential:\n\n- **Switch Set State**  -  set power on/off\n- **Toggle**  -  flip current switch state\n- **Variant Set**  -  pick a lamp variant / scene key\n\nWire only the branch you want to test, or run all three in sequence after import remapping.\n\nIf Gather nodes are unknown, re-select Gather Smart Object once. No secrets in this file.",
+        "height": 360,
+        "width": 440,
+        "color": 4
+      },
+      "id": "b2000002-0002-4002-8002-000000000010",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-460, 60]
+    },
+    {
+      "parameters": {
+        "operation": "switchSetState",
+        "state": "on"
+      },
+      "id": "b2000002-0002-4002-8002-000000000002",
+      "name": "Switch Set State",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [280, 120],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_LAMP",
+          "name": "Gather Lamp"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toggle"
+      },
+      "id": "b2000002-0002-4002-8002-000000000003",
+      "name": "Toggle",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [520, 300],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_LAMP",
+          "name": "Gather Lamp"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "variantSet",
+        "variant": "default"
+      },
+      "id": "b2000002-0002-4002-8002-000000000004",
+      "name": "Variant Set",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [760, 480],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_LAMP",
+          "name": "Gather Lamp"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Sequence: Set State → Toggle → Variant Set.\nAdjust `state` / `variant` params to match your lamp Smart Object schema.",
+        "height": 160,
+        "width": 300,
+        "color": 7
+      },
+      "id": "b2000002-0002-4002-8002-000000000011",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [280, 520]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Switch Set State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Set State": {
+      "main": [
+        [
+          {
+            "node": "Toggle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Toggle": {
+      "main": [
+        [
+          {
+            "node": "Variant Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

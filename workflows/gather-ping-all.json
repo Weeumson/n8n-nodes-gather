@@ -1,0 +1,106 @@
+{
+  "name": "Gather Ping All",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1000001-0001-4001-8001-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Gather Ping All\n\nManual smoke check for three Smart Object credentials.\n\n1. Create credentials named **Gather Lamp**, **Gather Inbox**, and **Gather Bot**.\n2. If Gather nodes show as unknown after import, re-select the Gather Smart Object node once (package type may differ).\n3. Run the workflow to ping each object.\n\nNo real webhook URLs or secrets belong in this file.",
+        "height": 340,
+        "width": 420,
+        "color": 5
+      },
+      "id": "a1000001-0001-4001-8001-000000000010",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-420, 80]
+    },
+    {
+      "parameters": {
+        "operation": "ping"
+      },
+      "id": "a1000001-0001-4001-8001-000000000002",
+      "name": "Ping Lamp",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [280, 120],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_LAMP",
+          "name": "Gather Lamp"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "ping"
+      },
+      "id": "a1000001-0001-4001-8001-000000000003",
+      "name": "Ping Inbox",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [280, 300],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_INBOX",
+          "name": "Gather Inbox"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "ping"
+      },
+      "id": "a1000001-0001-4001-8001-000000000004",
+      "name": "Ping Bot",
+      "type": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+      "typeVersion": 1,
+      "position": [280, 480],
+      "credentials": {
+        "gatherSmartObjectApi": {
+          "id": "PLACEHOLDER_BOT",
+          "name": "Gather Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Ping Lamp",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Ping Inbox",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Ping Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

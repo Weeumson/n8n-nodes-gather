@@ -1,0 +1,18 @@
+{
+	"node": "@weeumson/n8n-nodes-gather.gatherSmartObject",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Development"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/gathertown/webhook-objects/blob/main/docs/reference.md"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/gathertown/webhook-objects/blob/main/docs/reference.md"
+			}
+		]
+	}
+}
